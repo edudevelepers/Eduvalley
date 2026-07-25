@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Allow: /assets/
+Allow: /css/
+Allow: /js/
+
+Disallow: /coming-soon.html
+Disallow: /events.html
+
+Sitemap: https://eduvalley.io/sitemap.xml
