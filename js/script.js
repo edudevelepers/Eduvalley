@@ -333,50 +333,366 @@ function initFormValidation() {
     });
   }
 
-  // Admission Form
-  const admissionForm = document.getElementById('admissionForm');
-  if (admissionForm) {
-    admissionForm.addEventListener('submit', function (e) {
+// ============================================
+// ADMISSION FORM - GOOGLE DRIVE SUBMISSION
+// ============================================
+
+const admissionForm =
+  document.getElementById('admissionForm');
+
+if (admissionForm) {
+
+  let admissionSubmitting = false;
+
+  const submitButton =
+    admissionForm.querySelector(
+      'button[type="submit"]'
+    );
+
+  const submitFrame =
+    document.getElementById(
+      'admissionSubmitFrame'
+    );
+
+
+  // Convert file to Base64
+  function fileToBase64(file) {
+
+    return new Promise(
+      (resolve, reject) => {
+
+        const reader =
+          new FileReader();
+
+        reader.onload = () =>
+          resolve(reader.result);
+
+        reader.onerror = () =>
+          reject(reader.error);
+
+        reader.readAsDataURL(file);
+      }
+    );
+  }
+
+
+  admissionForm.addEventListener(
+    'submit',
+    async function (e) {
+
       e.preventDefault();
 
       let isValid = true;
-      const requiredFields = this.querySelectorAll('[required]');
 
-      requiredFields.forEach(field => {
-        clearError(field);
+      const requiredFields =
+        this.querySelectorAll(
+          '[required]'
+        );
 
-        if (!field.value.trim()) {
-          showError(field, 'This field is required');
-          isValid = false;
-        } else if (field.type === 'email' && !isValidEmail(field.value)) {
-          showError(field, 'Please enter a valid email');
-          isValid = false;
-        } else if (field.id === 'phone' && !isValidPhone(field.value)) {
-          showError(field, 'Please enter a valid phone number');
-          isValid = false;
-        } else if (field.id === 'aadhaar' && field.value.length !== 12) {
-          showError(field, 'Aadhaar number must be 12 digits');
-          isValid = false;
+
+      // ============================
+      // EXISTING VALIDATION
+      // ============================
+
+      requiredFields.forEach(
+        field => {
+
+          clearError(field);
+
+          if (
+            field.type === 'file'
+          ) {
+
+            if (
+              !field.files ||
+              field.files.length === 0
+            ) {
+
+              showError(
+                field,
+                'This field is required'
+              );
+
+              isValid = false;
+            }
+
+            return;
+          }
+
+
+          if (
+            !field.value.trim()
+          ) {
+
+            showError(
+              field,
+              'This field is required'
+            );
+
+            isValid = false;
+
+          } else if (
+            field.id === 'phone' &&
+            !isValidPhone(
+              field.value
+            )
+          ) {
+
+            showError(
+              field,
+              'Please enter a valid phone number'
+            );
+
+            isValid = false;
+
+          } else if (
+            field.id === 'aadhaar' &&
+            !/^\d{12}$/.test(
+              field.value
+            )
+          ) {
+
+            showError(
+              field,
+              'Aadhaar number must be 12 digits'
+            );
+
+            isValid = false;
+          }
         }
-      });
+      );
 
-      if (isValid) {
-        // Show success message
-        const successMsg = document.querySelector('.success-message');
-        if (successMsg) {
-          successMsg.style.display = 'block';
-          successMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-        showToast('Application submitted successfully!', 'success');
-        this.reset();
 
-        // Hide success message after 5 seconds
-        setTimeout(() => {
-          if (successMsg) successMsg.style.display = 'none';
-        }, 5000);
+      if (!isValid) {
+        showToast(
+          'Please complete all required fields.',
+          'error'
+        );
+
+        return;
       }
-    });
+
+
+      const photoInput =
+        document.getElementById(
+          'photoUpload'
+        );
+
+      const aadhaarInput =
+        document.getElementById(
+          'aadhaarUpload'
+        );
+
+
+      const photoFile =
+        photoInput.files[0];
+
+      const aadhaarFile =
+        aadhaarInput.files[0];
+
+
+      // ============================
+      // FILE SIZE VALIDATION
+      // ============================
+
+      const maxFileSize =
+        2 * 1024 * 1024;
+
+
+      if (
+        photoFile.size >
+        maxFileSize
+      ) {
+
+        showToast(
+          'Passport photo must be below 2MB.',
+          'error'
+        );
+
+        return;
+      }
+
+
+      if (
+        aadhaarFile.size >
+        maxFileSize
+      ) {
+
+        showToast(
+          'Aadhaar document must be below 2MB.',
+          'error'
+        );
+
+        return;
+      }
+
+
+      try {
+
+        admissionSubmitting = true;
+
+        if (submitButton) {
+
+          submitButton.disabled =
+            true;
+
+          submitButton.textContent =
+            'Submitting Application...';
+        }
+
+
+        // ============================
+        // PHOTO → BASE64
+        // ============================
+
+        const photoBase64 =
+          await fileToBase64(
+            photoFile
+          );
+
+        document.getElementById(
+          'photoData'
+        ).value =
+          photoBase64;
+
+        document.getElementById(
+          'photoName'
+        ).value =
+          photoFile.name;
+
+        document.getElementById(
+          'photoType'
+        ).value =
+          photoFile.type;
+
+
+        // ============================
+        // AADHAAR → BASE64
+        // ============================
+
+        const aadhaarBase64 =
+          await fileToBase64(
+            aadhaarFile
+          );
+
+        document.getElementById(
+          'aadhaarData'
+        ).value =
+          aadhaarBase64;
+
+        document.getElementById(
+          'aadhaarName'
+        ).value =
+          aadhaarFile.name;
+
+        document.getElementById(
+          'aadhaarType'
+        ).value =
+          aadhaarFile.type;
+
+
+        // Native form submit
+        admissionForm.submit();
+
+
+      } catch (error) {
+
+        console.error(
+          'Admission submit error:',
+          error
+        );
+
+        admissionSubmitting =
+          false;
+
+        if (submitButton) {
+
+          submitButton.disabled =
+            false;
+
+          submitButton.textContent =
+            'Submit Application';
+        }
+
+        showToast(
+          'Unable to submit application. Please try again.',
+          'error'
+        );
+      }
+    }
+  );
+
+
+  // ============================
+  // SUBMISSION SUCCESS
+  // ============================
+
+  if (submitFrame) {
+
+    submitFrame.addEventListener(
+      'load',
+      function () {
+
+        if (
+          !admissionSubmitting
+        ) {
+          return;
+        }
+
+        admissionSubmitting =
+          false;
+
+
+        const successMsg =
+          document.querySelector(
+            '.success-message'
+          );
+
+
+        if (successMsg) {
+
+          successMsg.style.display =
+            'block';
+
+          successMsg.scrollIntoView({
+            behavior: 'smooth',
+            block: 'center'
+          });
+        }
+
+
+        showToast(
+          'Application submitted successfully!',
+          'success'
+        );
+
+
+        admissionForm.reset();
+
+
+        if (submitButton) {
+
+          submitButton.disabled =
+            false;
+
+          submitButton.textContent =
+            'Submit Application';
+        }
+
+
+        setTimeout(() => {
+
+          if (successMsg) {
+
+            successMsg.style.display =
+              'none';
+          }
+
+        }, 10000);
+      }
+    );
   }
+}
 
   // Donation Form
   const donationForm = document.getElementById('donationForm');

@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description"
     content="Apply for admission at EDU VALLEY College of Integrated Studies. Start your educational journey with us for the 2026-27 academic year.">
-  <meta name="keywords" content="EDU VALLEY admission, college application 2026, Perinthalmanna admission, Kerala college admission, Islamic Studies admission, NET JRF coaching admission">
+  <meta name="keywords"
+    content="EDU VALLEY admission, college application 2026, Perinthalmanna admission, Kerala college admission, Islamic Studies admission, NET JRF coaching admission">
   <meta name="author" content="EDU VALLEY College of Integrated Studies">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#0e0336">
@@ -35,7 +36,8 @@
   <title>Admissions 2026-27 | EDU VALLEY College of Integrated Studies</title>
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Admissions 2026-27 - EDU VALLEY College">
-  <meta name="twitter:description" content="Apply to EDU VALLEY College of Integrated Studies and view eligibility, dates, and application steps.">
+  <meta name="twitter:description"
+    content="Apply to EDU VALLEY College of Integrated Studies and view eligibility, dates, and application steps.">
   <meta name="twitter:image" content="https://eduvalley.io/assets/images/eduvalley-hero.jpg">
   <meta name="twitter:image:alt" content="EDU VALLEY College admissions">
 
@@ -215,7 +217,24 @@
         <div class="form-container">
           <h2 class="text-center mb-32">Application Form 2026-27</h2>
 
-          <form id="admissionForm" novalidate>
+          <form id="admissionForm" method="POST"
+            action="https://script.google.com/macros/s/AKfycbzumes-bTW6vfmMDdP2KrQSe2-3WErmUs7A6fuan7HRWnGYPDLmZyIZ6p0rp68RGd7s/exec"
+            target="admissionSubmitFrame" novalidate>
+
+            <input type="text" name="website" id="website" tabindex="-1" autocomplete="off"
+              style="position:absolute;left:-9999px;">
+
+            <input type="hidden" name="photoData" id="photoData">
+
+            <input type="hidden" name="photoName" id="photoName">
+
+            <input type="hidden" name="photoType" id="photoType">
+
+            <input type="hidden" name="aadhaarData" id="aadhaarData">
+
+            <input type="hidden" name="aadhaarName" id="aadhaarName">
+
+            <input type="hidden" name="aadhaarType" id="aadhaarType">
             <!-- Personal Details -->
             <h3 class="form-heading">Personal Details</h3>
 
@@ -250,13 +269,14 @@
             <div class="form-row">
               <div class="form-group">
                 <label for="aadhaar">Aadhaar Number <span style="color: var(--error-color);">*</span></label>
-                <input type="text" id="aadhaar" name="aadhaar" maxlength="12" required>
+                <input type="text" id="aadhaar" name="aadhaar" maxlength="12" minlength="12" pattern="[0-9]{12}"
+                  inputmode="numeric" autocomplete="off" required>
                 <span class="form-error">Aadhaar number must be 12 digits</span>
               </div>
 
               <div class="form-group">
                 <label for="phone">Phone Number <span style="color: var(--error-color);">*</span></label>
-                <input type="tel" id="phone" name="phone" required>
+                <input type="tel" id="phone" name="phone" inputmode="numeric" autocomplete="tel" required>
                 <span class="form-error">Please enter a valid phone number</span>
               </div>
             </div>
@@ -433,6 +453,7 @@
               <p>Thank you for applying to EDU VALLEY College. We will review your application and contact you soon.</p>
             </div>
           </form>
+          <iframe id="admissionSubmitFrame" name="admissionSubmitFrame" style="display:none;"></iframe>
         </div>
       </div>
     </section>
