@@ -428,6 +428,10 @@
                 <p>Click to upload passport size photo</p>
                 <small>(JPG, PNG - Max 2MB)</small>
                 <input type="file" id="photoUpload" name="photoUpload" accept="image/*" required>
+                <div class="upload-preview" id="photoPreview">
+                  <img id="photoPreviewImg" alt="Student Photo Preview">
+                  <span id="photoPreviewText">No photo selected</span>
+                </div>
               </div>
               <span class="form-error">Please upload passport size photo</span>
             </div>
@@ -438,6 +442,11 @@
                 <p>Click to upload Aadhaar card (front and back)</p>
                 <small>(JPG, PNG, PDF - Max 2MB each)</small>
                 <input type="file" id="aadhaarUpload" name="aadhaarUpload" accept="image/*,application/pdf" required>
+                <div class="upload-preview" id="aadhaarPreview">
+                  <img id="aadhaarPreviewImg" alt="Aadhaar Preview">
+                  <iframe id="aadhaarPdfPreview" title="Aadhaar PDF Preview"></iframe>
+                  <span id="aadhaarPreviewText">No Aadhaar document selected</span>
+                </div>
               </div>
               <span class="form-error">Please upload Aadhaar card</span>
             </div>

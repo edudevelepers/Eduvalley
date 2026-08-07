@@ -693,6 +693,104 @@ if (admissionForm) {
     );
   }
 }
+// ============================================
+// ADMISSION FILE PREVIEW
+// ============================================
+
+const photoUpload =
+  document.getElementById('photoUpload');
+
+const aadhaarUpload =
+  document.getElementById('aadhaarUpload');
+
+const photoPreviewImg =
+  document.getElementById('photoPreviewImg');
+
+const photoPreviewText =
+  document.getElementById('photoPreviewText');
+
+const aadhaarPreviewImg =
+  document.getElementById('aadhaarPreviewImg');
+
+const aadhaarPdfPreview =
+  document.getElementById('aadhaarPdfPreview');
+
+const aadhaarPreviewText =
+  document.getElementById('aadhaarPreviewText');
+
+
+// Student Photo Preview
+if (photoUpload) {
+  photoUpload.addEventListener('change', function () {
+
+    const file = this.files[0];
+
+    if (!file) {
+      photoPreviewImg.style.display = 'none';
+      photoPreviewText.style.display = 'block';
+      photoPreviewText.textContent = 'No photo selected';
+      return;
+    }
+
+    if (!file.type.startsWith('image/')) {
+      photoPreviewImg.style.display = 'none';
+      photoPreviewText.style.display = 'block';
+      photoPreviewText.textContent = 'Please select an image file';
+      return;
+    }
+
+    const imageURL = URL.createObjectURL(file);
+
+    photoPreviewImg.src = imageURL;
+    photoPreviewImg.style.display = 'block';
+    photoPreviewText.style.display = 'none';
+  });
+}
+
+
+// Aadhaar Preview
+if (aadhaarUpload) {
+  aadhaarUpload.addEventListener('change', function () {
+
+    const file = this.files[0];
+
+    aadhaarPreviewImg.style.display = 'none';
+    aadhaarPdfPreview.style.display = 'none';
+    aadhaarPreviewText.style.display = 'none';
+
+    if (!file) {
+      aadhaarPreviewText.style.display = 'block';
+      aadhaarPreviewText.textContent =
+        'No Aadhaar document selected';
+      return;
+    }
+
+    const fileURL = URL.createObjectURL(file);
+
+    // Aadhaar image
+    if (file.type.startsWith('image/')) {
+
+      aadhaarPreviewImg.src = fileURL;
+      aadhaarPreviewImg.style.display = 'block';
+
+    }
+
+    // Aadhaar PDF
+    else if (file.type === 'application/pdf') {
+
+      aadhaarPdfPreview.src = fileURL;
+      aadhaarPdfPreview.style.display = 'block';
+
+    }
+
+    else {
+
+      aadhaarPreviewText.style.display = 'block';
+      aadhaarPreviewText.textContent =
+        'Preview not available for this file type';
+    }
+  });
+}
 
   // Donation Form
   const donationForm = document.getElementById('donationForm');
