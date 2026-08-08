@@ -1,5 +1,5 @@
 const APPS_SCRIPT_URL =
- "https://script.google.com/macros/s/AKfycbyqhYl8O8e7kahYb01jA5NDy5l-5D5R94_FQDVS-OI8gvEgW8NKSvnTcUWYqkjLYhDs/exec";
+ "https://script.google.com/macros/s/AKfycbzumes-bTW6vfmMDdP2KrQSe2-3WErmUs7A6fuan7HRWnGYPDLmZyIZ6p0rp68RGd7s/exec";
 
 
 const loginForm =
