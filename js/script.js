@@ -246,59 +246,43 @@ if (contactForm) {
   // ============================================
 
   contactSubmitFrame.addEventListener(
-    'load',
-    function () {
+  'load',
+  function () {
 
-      if (
-        !contactSubmitting
-      ) {
-
-        return;
-      }
-
-
-      contactSubmitting =
-        false;
-
-
-      // Reset form
-      contactForm.reset();
-
-
-      // Remove old errors
-      contactForm
-        .querySelectorAll(
-          '.error'
-        )
-        .forEach(
-          field => {
-
-            clearError(
-              field
-            );
-          }
-        );
-
-
-      // Restore button
-      if (
-        contactSubmitButton
-      ) {
-
-        contactSubmitButton.disabled =
-          false;
-
-
-        contactSubmitButton.textContent =
-          'Send Message';
-      }
-
-
-      // Success message
-      showToast(
-        'Thank you! Your message has been sent successfully.',
-        'success'
-      );
+    if (!contactSubmitting) {
+      return;
     }
-  );
+
+    contactSubmitting = false;
+
+    // Clear all form fields
+    contactForm.reset();
+
+    // Clear validation errors
+    contactForm
+      .querySelectorAll('.error')
+      .forEach(field => {
+        clearError(field);
+      });
+
+    // Clear any custom error text
+    contactForm
+      .querySelectorAll('.form-error')
+      .forEach(error => {
+        error.style.display = 'none';
+      });
+
+    // Restore button
+    if (contactSubmitButton) {
+      contactSubmitButton.disabled = false;
+      contactSubmitButton.textContent = 'Send Message';
+    }
+
+    // Success message
+    showToast(
+      'Thank you! Your message has been sent successfully.',
+      'success'
+    );
+  }
+);
 }
