@@ -4451,3 +4451,137 @@ button {
     padding: 24px 20px;
   }
 }
+/* ============================================
+   ADMISSION FILE PREVIEW - MOBILE FIX
+   ============================================ */
+
+.upload-preview {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px dashed #d6d6df;
+  border-radius: 14px;
+  background: #fafafe;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden !important;
+  position: relative;
+}
+
+
+/* Passport Photo */
+
+#photoPreview {
+  min-height: 180px;
+}
+
+#photoPreviewImg {
+  display: none;
+
+  width: 150px !important;
+  max-width: 100% !important;
+  height: 180px !important;
+
+  object-fit: cover !important;
+
+  margin: 0 auto !important;
+
+  border-radius: 10px;
+  background: none !important;
+  animation: none !important;
+}
+
+
+/* Aadhaar Preview */
+
+#aadhaarPreview {
+  min-height: 180px;
+  width: 100%;
+  overflow: hidden !important;
+}
+
+#aadhaarPreviewImg {
+  display: none;
+
+  width: 100% !important;
+  max-width: 430px !important;
+
+  height: auto !important;
+  max-height: 280px !important;
+
+  object-fit: contain !important;
+
+  margin: 0 auto !important;
+
+  border-radius: 10px;
+
+  background: none !important;
+  animation: none !important;
+}
+
+
+/* Aadhaar PDF */
+
+#aadhaarPdfPreview {
+  display: none;
+
+  width: 100% !important;
+  max-width: 100% !important;
+
+  height: 330px;
+
+  border: 0;
+  border-radius: 10px;
+
+  background: #fff;
+}
+
+
+/* Preview text */
+
+#photoPreviewText,
+#aadhaarPreviewText {
+  width: 100%;
+  text-align: center;
+  font-size: 14px;
+  color: #777;
+}
+
+
+/* Mobile */
+
+@media (max-width: 767px) {
+
+  .upload-preview {
+    width: 100% !important;
+    max-width: 100% !important;
+
+    padding: 10px;
+
+    overflow: hidden !important;
+  }
+
+  #photoPreviewImg {
+    width: 130px !important;
+    height: 160px !important;
+  }
+
+  #aadhaarPreviewImg {
+    width: 100% !important;
+    max-width: 100% !important;
+
+    height: auto !important;
+    max-height: 230px !important;
+
+    object-fit: contain !important;
+  }
+
+  #aadhaarPdfPreview {
+    height: 280px;
+  }
+}
