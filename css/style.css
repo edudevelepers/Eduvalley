@@ -4275,3 +4275,179 @@ button {
     height: 300px;
   }
 }
+/* ============================================
+   STUDENT LOGIN
+   ============================================ */
+
+.student-login-page {
+  min-height: 100vh;
+  padding: 40px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f7f8fc;
+}
+
+.student-login-card {
+  width: 100%;
+  max-width: 450px;
+  padding: 40px;
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 15px 45px rgba(14, 3, 54, 0.1);
+}
+
+.student-login-logo {
+  display: block;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.student-login-logo img {
+  max-width: 130px;
+  height: auto;
+  animation: none !important;
+}
+
+.student-login-card h1 {
+  text-align: center;
+}
+
+.student-login-card > p {
+  text-align: center;
+}
+
+.student-login-card .btn {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.login-message {
+  margin-top: 20px;
+  padding: 12px;
+  border-radius: 10px;
+  text-align: center;
+  display: none;
+}
+
+.login-message.info {
+  display: block;
+  background: #eef3ff;
+}
+
+.login-message.success {
+  display: block;
+  background: #e8f8ee;
+}
+
+.login-message.error {
+  display: block;
+  background: #fff0f0;
+}
+
+.student-register-link {
+  margin-top: 25px;
+}
+
+
+/* ============================================
+   STUDENT DASHBOARD
+   ============================================ */
+
+.student-dashboard {
+  min-height: 100vh;
+  background: #f7f8fc;
+  padding: 40px 20px;
+}
+
+.student-dashboard-container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.student-dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.student-dashboard-logo {
+  max-width: 100px;
+  height: auto;
+  animation: none !important;
+}
+
+.student-welcome-card {
+  padding: 32px;
+  border-radius: 22px;
+  background: #fff;
+  margin-bottom: 25px;
+  box-shadow: 0 10px 30px rgba(14, 3, 54, 0.07);
+}
+
+.approved-badge {
+  display: inline-block;
+  padding: 7px 14px;
+  border-radius: 30px;
+  background: #e8f8ee;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.student-info-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.student-info-card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(14, 3, 54, 0.06);
+}
+
+.student-info-card span {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 8px;
+  opacity: 0.7;
+}
+
+.student-info-card strong {
+  font-size: 18px;
+}
+
+.student-portal-notice {
+  margin-top: 25px;
+  padding: 30px;
+  background: #fff;
+  border-radius: 20px;
+}
+
+
+@media (max-width: 767px) {
+
+  .student-login-card {
+    padding: 28px 20px;
+  }
+
+  .student-dashboard {
+    padding: 25px 15px;
+  }
+
+  .student-dashboard-header {
+    align-items: flex-start;
+  }
+
+  .student-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .student-welcome-card {
+    padding: 24px 20px;
+  }
+}
