@@ -241,7 +241,8 @@
         </div>
 
         <div class="contact-form-container">
-          <form id="contactForm" novalidate>
+          <form id="contactForm" method="POST" action="https://script.google.com/macros/s/AKfycbxCTa1zrFEKxu4z_mB7oZd_BTk2M_FvH3Ba_NNWw0L0h7KAvgTWrk9pTo6BsMwHVaPn7g/exec" target="contactSubmitFrame"
+            novalidate>
             <div class="form-group">
               <label for="name">Full Name <span style="color: var(--error-color);">*</span></label>
               <input type="text" id="name" name="name" required>
@@ -266,11 +267,8 @@
               <select id="subject" name="subject" required>
                 <option value="">Select a subject</option>
                 <option value="admission">Admission Enquiry</option>
-                <option value="courses">Course Information</option>
-                <option value="fees">Fee Structure</option>
-                <option value="donation">Donation</option>
-                <option value="events">Events</option>
-                <option value="other">Other</option>
+                <option value="donation">Donation Help</option>
+                <option value="help">Help Desk</option>
               </select>
               <span class="form-error">This field is required</span>
             </div>
@@ -282,9 +280,12 @@
             </div>
 
             <div class="text-center">
-              <button type="submit" class="btn btn-primary">Send Message</button>
+              <button type="submit" class="btn btn-primary" id="contactSubmitBtn">
+                Send Message
+              </button>
             </div>
           </form>
+          <iframe name="contactSubmitFrame" id="contactSubmitFrame" style="display:none;"></iframe>
         </div>
       </div>
     </section>
@@ -327,8 +328,8 @@
           </div>
 
           <div class="social-links">
-            <a href="https://www.facebook.com/p/Edu-Valley-College-Of-Integrated-Studies-100083290181726/" target="_blank" rel="noopener" class="social-link"
-              aria-label="Facebook">
+            <a href="https://www.facebook.com/p/Edu-Valley-College-Of-Integrated-Studies-100083290181726/"
+              target="_blank" rel="noopener" class="social-link" aria-label="Facebook">
               <img src="assets/icon/facebook_icon.png" alt="Facebook">
             </a>
 
@@ -345,8 +346,8 @@
               aria-label="YouTube">
               <img src="assets/icon/youtube_icon.png" alt="YouTube">
             </a>
-            <a href="https://whatsapp.com/channel/0029VbBCsfC8fewiLlcEPe0r" target="_blank" rel="noopener" class="social-link"
-              aria-label="YouTube">
+            <a href="https://whatsapp.com/channel/0029VbBCsfC8fewiLlcEPe0r" target="_blank" rel="noopener"
+              class="social-link" aria-label="YouTube">
               <img src="assets/icon/whatsapp_icon.png" alt="whatsapp">
             </a>
           </div>
